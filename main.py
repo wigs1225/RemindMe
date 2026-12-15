@@ -38,7 +38,7 @@ class RemindMeApp(ctk.CTk):
 
         # Build application sections
         self.create_sidebar()
-        #self.create_dashboard()
+        self.create_dashboard()
 
 
     #CREATING SIDEBAR
@@ -54,7 +54,7 @@ class RemindMeApp(ctk.CTk):
             #row and column specify the position of the sidebar in the grid layout of the main window.
             row=0,
             column=0,
-            #sticky="nsew" means the sidebar will stretch to fill the entire cell in the grid, both vertically and horizontally.
+            #sticky="nsew" (north south east west) means the sidebar will stretch to fill the entire cell in the grid, both vertically and horizontally.
             sticky="nsew")
 
         #propagate false means the sidebar will maintain its s pecified width and height.
@@ -97,6 +97,83 @@ class RemindMeApp(ctk.CTk):
                 padx=15,
                 pady=5
             )
+
+    #CREATING DASHBOARD
+    def create_dashboard(self):
+        #Creating a frame for the dashboard section of the application.
+        self.dashboard = ctk.CTkFrame(
+            self,
+            corner_radius=0,
+            fg_color="transparent"
+        )
+        #Placing the dashboard frame in the grid layout of the main window.
+        self.dashboard.grid(
+            row=0,
+            column=1,
+            sticky="nsew",
+            padx=35,
+            pady=30
+        )
+
+        #Dashboard heading
+        self.heading = ctk.CTkLabel(
+            self.dashboard,
+            text="Dashboard",
+            font=("Segoe UI", 30, "bold")
+        )
+        self.heading.pack(anchor="w")
+
+        self.subtitle = ctk.CTkLabel(
+            self.dashboard,
+            text="Here's what's happening with your reminders.",
+            font=("Segoe UI", 14),
+            text_color="gray"
+        )
+        #w stands for west, meaning the label will be aligned to the left side of the dashboard frame.
+        self.subtitle.pack(anchor="w", pady=(5, 25))
+
+        #Overview section
+        self.overview_label = ctk.CTkLabel(
+            self.dashboard,
+            text="Overview",
+            font=("Segoe UI", 20, "bold")
+        )
+        self.overview_label.pack(anchor="w", pady=(5, 15))
+
+        # Statistics cards
+        #This will create the overview cards for the dashboard.
+        #self.create_overview_cards()
+
+        # Today's reminders
+        self.today_label = ctk.CTkLabel(
+            self.dashboard,
+            text="Today's Reminders",
+            font=("Segoe UI", 20, "bold")
+        )
+        self.today_label.pack(anchor="w", pady=(35, 15))
+
+        self.empty_message = ctk.CTkLabel(
+            self.dashboard,
+            text="You're all caught up!\nYour reminders will appear here.",
+            font=("Segoe UI", 15),
+            text_color="gray"
+        )
+        self.empty_message.pack(pady=30)
+
+        #This is where the add reminder button will be placed.
+        # # Add reminder button
+        # self.add_button = ctk.CTkButton(
+        #     self.dashboard,
+        #     text="+  Add Reminder",
+        #     width=170,
+        #     height=42,
+        #     command=self.add_reminder
+        # )
+
+        #This will add the button to the dashboard frame.
+        # self.add_button.pack(anchor="w", pady=15)
+
+
 
 if __name__ == "__main__":
     #Creating an instance of the RemindMeApp class, which initializes the main application window.
