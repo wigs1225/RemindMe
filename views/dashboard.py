@@ -66,14 +66,16 @@ class Dashboard(ctk.CTkFrame):
 
         #This will add the button to the dashboard frame.
         self.add_button.pack(anchor="w", pady=15)
+    
     # OVERVIEW CARDS
-
+    #Creates frames for the overview cards and populates them with data.
     def create_overview_cards(self):
 
         self.cards_frame = ctk.CTkFrame(
             self,
             fg_color="transparent"
         )
+        #fill="x" means the frame will expand horizontally to fill the available space in the dashboard frame.
         self.cards_frame.pack(fill="x")
 
         self.cards_frame.grid_columnconfigure(
