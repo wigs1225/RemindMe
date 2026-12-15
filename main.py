@@ -2,6 +2,7 @@ import customtkinter as ctk
 
 from views.sidebar import Sidebar
 from views.dashboard import Dashboard
+import styles
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
@@ -19,19 +20,8 @@ class RemindMeApp(ctk.CTk):
         self.geometry("1100x700")
         #user may not resize the window to be smaller than 850x550
         self.minsize(850, 550)
+        self.configure(fg_color=styles.BACKGROUND)
 
-        #Adding a label to the window
-        # self.heading = ctk.CTkLabel(
-        #     #self refers to the current instance of the class, which is the main application window.
-        #     self,
-        #     #text to be displayed in the label
-        #     text="RemindMe",
-        #     #font style and size for the label text
-        #     font=("Segoe UI", 32, "bold")
-        # )
-
-        # #packs the label into the window with a vertical padding of 40.
-        # self.heading.pack(pady=40)
 
         # Configure the main window layout
         #Allows the first column (dashboard) to expand and fill available space when the window is resized.
