@@ -8,13 +8,14 @@ import styles
 
 def create_frame(parent, **kwargs):
 
-    return ctk.CTkFrame(
-        parent,
-        corner_radius=12,
-        fg_color=styles.CARD,
-        #kwargs allows for additional arguments to be passed to the frame.
-        **kwargs
-    )
+    options = {
+        "corner_radius": 12,
+        "fg_color": styles.CARD
+    }
+
+    options.update(kwargs)
+
+    return ctk.CTkFrame(parent, **options)
 
 
 
@@ -22,12 +23,17 @@ def create_frame(parent, **kwargs):
 
 def create_label(parent, text, **kwargs):
 
+    options = {
+        "font": styles.BODY_FONT,
+        "text_color": styles.TEXT
+    }
+
+    options.update(kwargs)
+
     return ctk.CTkLabel(
         parent,
         text=text,
-        font=styles.BODY_FONT,
-        text_color=styles.TEXT,
-        **kwargs
+        **options
     )
 
 
@@ -35,16 +41,21 @@ def create_label(parent, text, **kwargs):
 
 def create_button(parent, text, command, **kwargs):
 
+    options = {
+        "font": styles.BUTTON_FONT,
+        "fg_color": styles.ACCENT,
+        "hover_color": styles.HOVER,
+        "text_color": styles.TEXT,
+        "corner_radius": 8
+    }
+
+    options.update(kwargs)
+
     return ctk.CTkButton(
         parent,
         text=text,
         command=command,
-        font=styles.BUTTON_FONT,
-        fg_color=styles.ACCENT,
-        hover_color=styles.HOVER,
-        text_color=styles.TEXT,
-        corner_radius=8,
-        **kwargs
+        **options
     )
 
 

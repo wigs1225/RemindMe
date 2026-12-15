@@ -1,5 +1,6 @@
 import customtkinter as ctk
 import styles
+import components
 
 class Dashboard(ctk.CTkFrame):
     def __init__(self, master, add_reminder):
