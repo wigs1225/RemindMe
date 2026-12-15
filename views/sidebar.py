@@ -1,4 +1,5 @@
 import customtkinter as ctk
+import styles
 
 class Sidebar(ctk.CTkFrame):
     def __init__(self, master, navigate):
@@ -16,7 +17,7 @@ class Sidebar(ctk.CTkFrame):
         self.logo = ctk.CTkLabel(
             self,
             text="RemindMe",
-            font=("Segoe UI", 26, "bold")
+            font=styles.HEADING_FONT
         )
         self.logo.pack(pady=(35, 45))
     
@@ -38,7 +39,9 @@ class Sidebar(ctk.CTkFrame):
                 corner_radius=8,
                 anchor="w",
                 fg_color="transparent",
-                hover_color="#343A46",
+                hover_color=styles.HOVER,
+                text_color=styles.TEXT,
+                font=styles.BUTTON_FONT,
                 #lambda function is used to pass the current button name (item) to the navigate method when the button is clicked.
                 command=lambda name=item: navigate(name)
             )

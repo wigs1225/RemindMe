@@ -1,4 +1,5 @@
 import customtkinter as ctk
+import styles
 
 class Dashboard(ctk.CTkFrame):
     def __init__(self, master, add_reminder):
@@ -13,15 +14,15 @@ class Dashboard(ctk.CTkFrame):
         self.heading = ctk.CTkLabel(
             self,
             text="Dashboard",
-            font=("Segoe UI", 30, "bold")
+            font=styles.HEADING_FONT
         )
         self.heading.pack(anchor="w")
 
         self.subtitle = ctk.CTkLabel(
             self,
             text="Here's what's happening with your reminders.",
-            font=("Segoe UI", 14),
-            text_color="gray"
+            font=styles.BODY_FONT,
+            text_color=styles.SUBTEXT
         )
         #w stands for west, meaning the label will be aligned to the left side of the dashboard frame.
         self.subtitle.pack(anchor="w", pady=(5, 25))
@@ -30,7 +31,7 @@ class Dashboard(ctk.CTkFrame):
         self.overview_label = ctk.CTkLabel(
             self,
             text="Overview",
-            font=("Segoe UI", 20, "bold")
+            font=styles.SUBHEADING_FONT
         )
         self.overview_label.pack(anchor="w", pady=(5, 15))
 
@@ -42,15 +43,15 @@ class Dashboard(ctk.CTkFrame):
         self.today_label = ctk.CTkLabel(
             self,
             text="Today's Reminders",
-            font=("Segoe UI", 20, "bold")
+            font=styles.SUBHEADING_FONT
         )
         self.today_label.pack(anchor="w", pady=(35, 15))
 
         self.empty_message = ctk.CTkLabel(
             self,
             text="You're all caught up!\nYour reminders will appear here.",
-            font=("Segoe UI", 15),
-            text_color="gray"
+            font=styles.BODY_FONT,
+            text_color=styles.SUBTEXT
         )
         self.empty_message.pack(pady=30)
 
@@ -61,7 +62,11 @@ class Dashboard(ctk.CTkFrame):
             text="+  Add Reminder",
             width=170,
             height=42,
-            command=add_reminder
+            command=add_reminder,
+            fg_color=styles.ACCENT,
+            hover_color=styles.HOVER,
+            font=styles.BUTTON_FONT,
+            text_color=styles.TEXT
         )
 
         #This will add the button to the dashboard frame.
@@ -97,7 +102,8 @@ class Dashboard(ctk.CTkFrame):
             card = ctk.CTkFrame(
                 self.cards_frame,
                 corner_radius=12,
-                height=110
+                height=110,
+                fg_color=styles.CARD
             )
 
             #Place the card in the grid by position.
@@ -115,8 +121,8 @@ class Dashboard(ctk.CTkFrame):
             title_label = ctk.CTkLabel(
                 card,
                 text=title,
-                font=("Segoe UI", 14),
-                text_color="gray"
+                font=styles.BODY_FONT,
+                text_color=styles.SUBTEXT
             )
             title_label.pack(
                 anchor="w",
@@ -128,7 +134,7 @@ class Dashboard(ctk.CTkFrame):
             value_label = ctk.CTkLabel(
                 card,
                 text=value,
-                font=("Segoe UI", 27, "bold")
+                font=styles.HEADING_FONT
             )
             value_label.pack(
                 anchor="w",
