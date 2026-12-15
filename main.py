@@ -44,7 +44,6 @@ class RemindMeApp(ctk.CTk):
             self,
             self.navigate
         )
-
         self.sidebar.grid(
             row=0,
             column=0,
@@ -55,7 +54,6 @@ class RemindMeApp(ctk.CTk):
             self,
             self.add_reminder
         )
-
         self.dashboard.grid(
             row=0,
             column=1,

@@ -87,14 +87,18 @@ class Dashboard(ctk.CTkFrame):
             ("Completed", "0")
         ]
 
+        #title (name of the card) and value (number of reminders)
+        #We use enumerate to get the index which we then use in the grid to place the cards in the correct column.
         for index, (title, value) in enumerate(card_data):
 
+            #Create a new frame for each card.
             card = ctk.CTkFrame(
                 self.cards_frame,
                 corner_radius=12,
                 height=110
             )
 
+            #Place the card in the grid by position.
             card.grid(
                 row=0,
                 column=index,
@@ -102,8 +106,10 @@ class Dashboard(ctk.CTkFrame):
                 sticky="nsew"
             )
 
+            #False will stop the card from resizing to fit its contents.
             card.grid_propagate(False)
 
+            #Title each card with the name of the card
             title_label = ctk.CTkLabel(
                 card,
                 text=title,
@@ -116,6 +122,7 @@ class Dashboard(ctk.CTkFrame):
                 pady=(18, 5)
             )
 
+            #Display the value for each card
             value_label = ctk.CTkLabel(
                 card,
                 text=value,
